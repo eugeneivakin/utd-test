@@ -1,0 +1,174 @@
+{% if section.blocks.size > 0 %}
+  {{ 'best-sellers.css' | asset_url | stylesheet_tag }}
+
+  <div class="container">
+    <div class="best-sellers__grid">
+      <div>
+        {% if section.settings.section_label != blank %}
+          <h1>{{ section.settings.section_label }}</h1>
+        {% endif %}
+
+        {% if section.settings.section_title != blank %}
+          <h2>{{ section.settings.section_title }}</h2>
+        {% endif %}
+        
+        <ul class="best-sellers__switchers">
+          {% for block in section.blocks %}
+            {% assign collection = block.settings.collection %}
+            <li>
+              {% if collection != blank %}
+                {% if block.settings.collection_title != blank %}
+                  <button>
+                    {{ block.settings.collection_title }}
+                    {% render 'icons', icon: 'arrow-right' %}
+                  </button>
+                {% else %}
+                  <button>
+                    {{ collection.title }}
+                    {% render 'icons', icon: 'arrow-right' %}
+                  </button>
+                {% endif %}
+              {% else %}
+                <p>Collection not selected</p>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div>
+        <div class="best-sellers__tabs">
+          {% for block in section.blocks %}
+            {% assign collection = block.settings.collection %}
+
+            {% if collection != blank %}
+              <div>
+                {% liquid
+                  if block.settings.collection_product != blank
+                    assign product = block.settings.collection_product
+                  else
+                    assign product = collection.products[0]
+                  endif
+                  assign featured_image = product.featured_image
+                %}
+
+                {% if featured_image != blank %}
+                  <div class="best-sellers__media-wrapper">
+                    {% if product.tags != blank %}
+                      <div class="product__tags-grid">
+                        {% for tag in product.tags limit: 3 %}
+                          {% assign tag_downcase = tag | downcase %}
+
+                          {% if tag_downcase == 'sale' %}
+                            {% assign tag_additional_classes = 'product__tags-item--sale' %}
+                          {% else %}
+                            {% assign tag_additional_classes = '' %}
+                          {% endif %}
+                          <span class="product__tags-item {{ tag_additional_classes }}">{{ tag }}</span>
+                        {% endfor %}
+                      </div>
+                    {% endif %}
+
+                    <div class="product__buttons-grid">
+                      <button>
+                        {% render 'icons', icon: 'heart' %}
+                      </button>
+                      <button>
+                        {% render 'icons', icon: 'eye' %}
+                      </button>
+                      <button>
+                        {% render 'icons', icon: 'bookmark' %}
+                      </button>
+                    </div>
+
+                    <div class="product__description">
+                      <div>
+                        <h3 class="title">
+                          <a href="{{ product.url }}">{{ product.title | truncate: 75 }}</a>
+                        </h3>
+                      </div>
+                      <div>
+                        <div class="price">
+                          {% if product.compare_at_price %}
+                            <span class="price--sale">{{ product.compare_at_price | money }}</span>
+                          {% endif %}
+                          <span class="price--regular">{{ product.price | money }}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {{ featured_image | image_url: width: featured_image.width | image_tag }}
+                  </div>
+                {% else %}
+                  {{ 'product-1' | placeholder_svg_tag }}
+                {% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:sections.best_sellers.name",
+  "class": "section-best-sellers",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_label",
+      "label": "t:sections.best_sellers.settings.section_label.label",
+      "default": "Best sellers"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "t:sections.best_sellers.settings.section_title.label",
+      "default": "Trending Products"
+    }
+  ],
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "t:sections.best_sellers.blocks.collection.name",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.best_sellers.blocks.collection.settings.collection.label"
+        },
+        {
+          "type": "text",
+          "id": "collection_title",
+          "label": "t:sections.best_sellers.blocks.collection.settings.collection_title.label"
+        },
+        {
+          "type": "product",
+          "id": "collection_product",
+          "label": "t:sections.best_sellers.blocks.collection.settings.collection_product.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.best_sellers.presets.name",
+      "category": "Custom Sections",
+      "blocks": [
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

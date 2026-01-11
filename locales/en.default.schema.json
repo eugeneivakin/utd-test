@@ -3396,6 +3396,36 @@
       "presets": {
         "name": "Collapsible content"
       }
+    },
+    "best_sellers": {
+      "name": "Best sellers",
+      "settings": {
+        "section_label": {
+          "label": "Section label"
+        },
+        "section_title": {
+          "label": "Title"
+        }
+      },
+      "blocks": {
+        "collection": {
+          "name": "Collection",
+          "settings": {
+            "collection": {
+              "label": "Collection"
+            },
+            "collection_title": {
+              "label": "Collection title"
+            },
+            "collection_product": {
+              "label": "Product"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Best sellers"
+      }
     }
   }
 }
