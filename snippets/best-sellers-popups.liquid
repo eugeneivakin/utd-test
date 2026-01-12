@@ -12,7 +12,9 @@
 
     <div data-popup="{{ block.id }}-wishlist" class="best-sellers__popup">
       <div class="best-sellers__popup-content">
-        <button data-popup-close class="best-sellers__popup-close">X</button>
+        <button data-popup-close class="best-sellers__popup-close">
+          {% render 'icons', icon: 'close' %}
+        </button>
         <h3>
           {{ 'popup.wishlist.added' | t: product_title: product.title }}
         </h3>
