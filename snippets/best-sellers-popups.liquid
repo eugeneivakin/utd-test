@@ -1,0 +1,23 @@
+{% for block in section.blocks %}
+  {% assign collection = block.settings.collection %}
+
+  {% if collection != blank %}
+    {% liquid
+      if block.settings.collection_product != blank
+        assign product = block.settings.collection_product
+      else
+        assign product = collection.products[0]
+      endif
+    %}
+    
+    <div data-popup="{{ block.id }}-wishlist" class="best-sellers__popup">
+      <div class="best-sellers__popup-content">
+        <button data-popup-close class="best-sellers__popup-close">X</button>
+        <h3>
+          {{ 'popup.wishlist.added' | t: product_title: product.title }}
+        </h3>
+      </div>
+      <div class="best-sellers__popup-overlay"></div>
+    </div>
+  {% endif %}
+{% endfor %}
