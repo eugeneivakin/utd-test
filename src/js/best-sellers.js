@@ -83,7 +83,36 @@ function popup() {
   });
 }
 
+function addToCart() {
+  const SELECTOR = "[data-add-to-cart]";
+  const buttons = Array.from(document.querySelectorAll(SELECTOR));
+  if (!buttons.length) return;
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", async function (e) {
+      e.preventDefault();
+
+      const variantId = btn.dataset.variantId;
+      if (!variantId) return;
+
+      try {
+        const res = await fetch("/cart/add.js", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ items: [{ id: Number(variantId), quantity: 1 }] }),
+        });
+
+        const data = await res.json().catch(() => null);
+        console.log("addToCart response", data);
+      } catch (err) {
+        console.error("addToCart error", err);
+      }
+    });
+  });
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   contentSwitcher();
   popup();
+  addToCart();
 });
