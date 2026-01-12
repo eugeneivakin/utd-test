@@ -527,5 +527,10 @@
       "send_on": "YYYY-MM-DD",
       "send_on_label": "Send on (optional)"
     }
+  },
+  "popup": {
+    "wishlist": {
+      "added": "{{ product_title }} has been added to the your wishlist."
+    }
   }
 }
