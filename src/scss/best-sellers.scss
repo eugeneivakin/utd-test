@@ -2,18 +2,6 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 
-#react-app-ext {
-  display: block !important;
-}
-
-body {
-  // max-width: 375px;
-
-  // @include sm {
-  //   max-width: none;
-  // }
-}
-
 .section-best-sellers {
   color: #000;
   font-family: "Inter", sans-serif;
@@ -57,12 +45,19 @@ body {
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: auto;
     gap: 16px;
+    align-items: center;
   }
 
   img {
     height: auto;
     max-width: 100%;
     vertical-align: top;
+  }
+}
+
+.best-sellers__switchers-wrapper {
+  @include md {
+    padding: 0 64px;
   }
 }
 
@@ -100,13 +95,28 @@ body {
       min-height: 81px;
     }
 
-    &:hover {
+    @include md {
+      padding-inline: 24px;
+    }
+
+    &:hover,
+    &.active {
       color: #000;
     }
 
     svg {
       fill: currentColor;
       margin: 0 3px 0 0;
+    }
+  }
+}
+
+.best-sellers__tabs {
+  > div {
+    display: none;
+
+    &.active {
+      display: block;
     }
   }
 }
