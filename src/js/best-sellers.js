@@ -57,15 +57,14 @@ function popup() {
       // close others and open target
       closeAllPopups();
       target.classList.add(ACTIVE_CLASS);
+      document.body.classList.add("scroll-locked");
     });
   });
 
   // Close handlers: button[data-popup-close] or clicking overlay element
-  const POPUP_CLOSE_SELECTOR = "button[data-popup-close]";
-  const OVERLAY_SELECTOR = ".best-sellers__popup-overlay";
+  const POPUP_CLOSE_SELECTOR = "[data-popup-close]";
 
   const popupCloseButtons = Array.from(document.querySelectorAll(POPUP_CLOSE_SELECTOR));
-  const overlays = Array.from(document.querySelectorAll(OVERLAY_SELECTOR));
 
   popupCloseButtons.forEach((btn) => {
     btn.addEventListener("click", function (e) {
@@ -74,19 +73,12 @@ function popup() {
       if (key) {
         const target = document.querySelector(`div[data-popup="${key}"]`);
         if (target) target.classList.remove(ACTIVE_CLASS);
+        document.body.classList.remove("scroll-locked");
       } else {
         const parent = btn.closest("div[data-popup]");
         if (parent) parent.classList.remove(ACTIVE_CLASS);
+        document.body.classList.remove("scroll-locked");
       }
-    });
-  });
-
-  overlays.forEach((ov) => {
-    ov.addEventListener("click", function (e) {
-      // Prefer closing the nearest popup wrapper
-      const parent = ov.closest("div[data-popup]");
-      if (parent) parent.classList.remove(ACTIVE_CLASS);
-      else closeAllPopups();
     });
   });
 }

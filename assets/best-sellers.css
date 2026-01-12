@@ -1,4 +1,8 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+body.scroll-locked {
+  overflow: hidden;
+}
+
 .section-best-sellers {
   color: #000;
   font-family: "Inter", sans-serif;
@@ -303,6 +307,7 @@
   align-items: center;
   height: 100%;
   left: 0;
+  padding: 16px;
   position: fixed;
   top: 0;
   width: 100%;
@@ -317,7 +322,6 @@
   display: block !important;
   height: 100%;
   left: 0;
-  padding: 16px;
   position: absolute;
   top: 0;
   width: 100%;
