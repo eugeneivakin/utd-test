@@ -1,8 +1,4 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
-#react-app-ext {
-  display: block !important;
-}
-
 .section-best-sellers {
   color: #000;
   font-family: "Inter", sans-serif;
@@ -46,12 +42,19 @@
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: auto;
     gap: 16px;
+    align-items: center;
   }
 }
 .best-sellers__grid img {
   height: auto;
   max-width: 100%;
   vertical-align: top;
+}
+
+@media screen and (min-width: 990px) {
+  .best-sellers__switchers-wrapper {
+    padding: 0 64px;
+  }
 }
 
 .best-sellers__switchers {
@@ -88,12 +91,24 @@
     min-height: 81px;
   }
 }
-.best-sellers__switchers button:hover {
+@media screen and (min-width: 990px) {
+  .best-sellers__switchers button {
+    padding-inline: 24px;
+  }
+}
+.best-sellers__switchers button:hover, .best-sellers__switchers button.active {
   color: #000;
 }
 .best-sellers__switchers button svg {
   fill: currentColor;
   margin: 0 3px 0 0;
+}
+
+.best-sellers__tabs > div {
+  display: none;
+}
+.best-sellers__tabs > div.active {
+  display: block;
 }
 
 .best-sellers__media-wrapper {

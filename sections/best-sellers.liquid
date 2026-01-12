@@ -1,9 +1,10 @@
 {% if section.blocks.size > 0 %}
   {{ 'best-sellers.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'best-sellers.js' | asset_url }}" defer="defer"></script>
 
   <div class="container">
     <div class="best-sellers__grid">
-      <div>
+      <div class="best-sellers__switchers-wrapper">
         {% if section.settings.section_label != blank %}
           <h1>{{ section.settings.section_label }}</h1>
         {% endif %}
@@ -11,14 +12,14 @@
         {% if section.settings.section_title != blank %}
           <h2>{{ section.settings.section_title }}</h2>
         {% endif %}
-        
+
         <ul class="best-sellers__switchers">
           {% for block in section.blocks %}
             {% assign collection = block.settings.collection %}
             <li>
               {% if collection != blank %}
                 {% if block.settings.collection_title != blank %}
-                  <button>
+                  <button data-content-target="{{ block.id }}">
                     {{ block.settings.collection_title }}
                     {% render 'icons', icon: 'arrow-right' %}
                   </button>
@@ -35,13 +36,13 @@
           {% endfor %}
         </ul>
       </div>
-      <div>
+      <div class="best-sellers__tabs-wrapper">
         <div class="best-sellers__tabs">
           {% for block in section.blocks %}
             {% assign collection = block.settings.collection %}
 
             {% if collection != blank %}
-              <div>
+              <div data-content-id="{{ block.id }}">
                 {% liquid
                   if block.settings.collection_product != blank
                     assign product = block.settings.collection_product
@@ -96,7 +97,15 @@
                       </div>
                     </div>
 
-                    {{ featured_image | image_url: width: featured_image.width | image_tag }}
+                    <a href="{{ product.url }}">
+                      <img
+                        srcset="{{ featured_image | image_url: width: 450 }} 1x, {{ featured_image | image_url: width: 900 }} 2x"
+                        sizes="(max-width: 990px) 480px, 900px"
+                        src="{{ featured_image | image_url: width: 450 }}"
+                        alt="{{ featured_image.alt | escape }}"
+                        loading="lazy"
+                      >
+                    </a>
                   </div>
                 {% else %}
                   {{ 'product-1' | placeholder_svg_tag }}
