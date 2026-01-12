@@ -72,7 +72,14 @@
                     <button class="popup__opener" data-popup="{{ block.id }}-wishlist">
                       {% render 'icons', icon: 'heart' %}
                     </button>
-                    <button>
+
+                    <button
+                      {% if product.available == false %}
+                        disabled
+                      {% endif %}
+                      data-add-to-cart
+                      data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+                    >
                       {% render 'icons', icon: 'eye' %}
                     </button>
                     <button>
